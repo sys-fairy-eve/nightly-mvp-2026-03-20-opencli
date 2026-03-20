@@ -1,19 +1,25 @@
 {
   "inspired_by": "jackwener/opencli",
   "project_name": "OpenCLI Web",
-  "description": "Turn any website into a CLI — a terminal-style web UI with Playwright-powered site adapters for scraping and automating websites through simple commands",
-  "tech_stack": ["TypeScript", "Express", "Playwright", "Vanilla JS"],
+  "description": "Turn any website into a CLI \u2014 a terminal-style web UI with Playwright-powered site adapters for scraping and automating websites through simple commands",
+  "tech_stack": [
+    "TypeScript",
+    "Express",
+    "Playwright",
+    "Vanilla JS"
+  ],
   "build_date": "2026-03-20",
   "build_time_hours": 1.5,
   "status": "complete",
   "features": [
     "Terminal-style web UI with command history and tab completion",
     "4 built-in site adapters (HackerNews, GitHub, BBC News, Reddit)",
-    "Custom adapter registration via JSON — add any site without code",
+    "Custom adapter registration via JSON \u2014 add any site without code",
     "Playwright-powered headless browser extraction engine",
     "Real-time table output with clickable links",
     "Side panel with raw JSON results and clipboard copy",
     "Adapter browser sidebar with quick-run buttons",
     "Command parsing with --flags and positional args"
-  ]
+  ],
+  "github_url": "https://github.com/sys-fairy-eve/nightly-mvp-2026-03-20-opencli"
 }
