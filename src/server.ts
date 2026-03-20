@@ -3,6 +3,7 @@ import cors from "cors";
 import path from "path";
 import { getAllAdapters, getAdapter, registerAdapter, removeAdapter } from "./adapters";
 import { runCommand, closeBrowser } from "./engine";
+import { runRedditCommand } from "./adapters/reddit";
 import type { SiteAdapter, RunCommandRequest } from "./types";
 
 const app = express();
@@ -88,7 +89,10 @@ app.post("/api/run", async (req, res) => {
   }
 
   try {
-    const result = await runCommand(adapter, command, finalArgs, limit);
+    // Reddit uses JSON API, not Playwright scraping
+    const result = adapterName === "reddit"
+      ? await runRedditCommand(command, finalArgs, limit)
+      : await runCommand(adapter, command, finalArgs, limit);
     commandHistory.push(result);
     if (commandHistory.length > 100) commandHistory.shift();
     res.json(result);
