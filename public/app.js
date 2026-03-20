@@ -1,4 +1,4 @@
-const API = window.location.origin;
+const API = window.location.pathname.replace(/\/$/, '');
 const output = document.getElementById("terminal-output");
 const input = document.getElementById("terminal-input");
 const adapterList = document.getElementById("adapter-list");

@@ -119,7 +119,7 @@ process.on("SIGTERM", async () => {
   process.exit(0);
 });
 
-app.listen(PORT, () => {
-  console.log(`🖥️  OpenCLI Web running at http://localhost:${PORT}`);
+app.listen(Number(PORT), "0.0.0.0", () => {
+  console.log(`🖥️  OpenCLI Web running at http://0.0.0.0:${PORT}`);
   console.log(`📡 API at http://localhost:${PORT}/api/adapters`);
 });
