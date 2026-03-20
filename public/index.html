@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenCLI Web — Make Any Website Your CLI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Sidebar: Adapter browser -->
+    <aside id="sidebar">
+      <div class="sidebar-header">
+        <h1><span class="logo">⌘</span> OpenCLI <span class="version">web</span></h1>
+        <p class="tagline">Make any website your CLI</p>
+      </div>
+      <div class="sidebar-section">
+        <h3>Adapters</h3>
+        <ul id="adapter-list"></ul>
+      </div>
+      <div class="sidebar-section">
+        <h3>Quick Commands</h3>
+        <div class="quick-commands">
+          <button onclick="runQuick('hackernews', 'top')" class="quick-btn">hn top</button>
+          <button onclick="runQuick('github', 'trending')" class="quick-btn">gh trending</button>
+          <button onclick="runQuick('bbc', 'news')" class="quick-btn">bbc news</button>
+          <button onclick="runQuick('reddit', 'frontpage')" class="quick-btn">reddit front</button>
+        </div>
+      </div>
+      <div class="sidebar-footer">
+        <span>Powered by Playwright</span>
+      </div>
+    </aside>
+
+    <!-- Main: Terminal -->
+    <main id="terminal-area">
+      <div id="terminal-header">
+        <div class="tab active">Terminal</div>
+        <div class="tab" onclick="toggleAdapterEditor()">+ New Adapter</div>
+      </div>
+      <div id="terminal-output"></div>
+      <div id="terminal-input-area">
+        <span class="prompt">$</span>
+        <input type="text" id="terminal-input" placeholder="Type a command... (e.g., hackernews top --limit 5)" autofocus>
+      </div>
+
+      <!-- Adapter editor (hidden by default) -->
+      <div id="adapter-editor" class="hidden">
+        <h3>Create Custom Adapter</h3>
+        <div class="editor-form">
+          <label>Adapter JSON</label>
+          <textarea id="adapter-json" rows="20" placeholder='Paste or write adapter JSON...'></textarea>
+          <div class="editor-actions">
+            <button onclick="registerCustomAdapter()" class="btn-primary">Register Adapter</button>
+            <button onclick="toggleAdapterEditor()" class="btn-secondary">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right panel: Results viewer -->
+    <aside id="results-panel" class="hidden">
+      <div class="panel-header">
+        <h3>Results</h3>
+        <div class="panel-actions">
+          <button onclick="copyResults()" title="Copy JSON">📋</button>
+          <button onclick="toggleResultsFormat()" title="Toggle format">🔄</button>
+          <button onclick="closeResults()" title="Close">✕</button>
+        </div>
+      </div>
+      <div id="results-content"></div>
+    </aside>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
