@@ -8,7 +8,7 @@
     "Playwright",
     "Vanilla JS"
   ],
-  "build_date": "2026-03-20",
+  "build_date": "2026-03-19",
   "build_time_hours": 1.5,
   "status": "complete",
   "features": [
@@ -21,5 +21,6 @@
     "Adapter browser sidebar with quick-run buttons",
     "Command parsing with --flags and positional args"
   ],
-  "github_url": "https://github.com/sys-fairy-eve/nightly-mvp-2026-03-20-opencli"
+  "github_url": "https://github.com/sys-fairy-eve/nightly-mvp-2026-03-19-opencli",
+  "live_url": "https://mvp.trollefsen.com/2026-03-19-opencli/"
 }
